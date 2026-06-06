@@ -1,0 +1,724 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   ProductDetails  (v4)
+   Sections:
+   1. Page shell
+   2. Back button
+   3. Two-column layout
+   4. Image gallery  (main + thumbnails)
+   5. Skeleton states
+   6. Info column
+   7. Seller row
+   8. Title / price / meta
+   9. Description
+   10. Actions (buy + favorite)
+   11. Shipping note
+   12. Not-found / error
+   13. Responsive
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1. Page shell ───────────────────────────────────────────────────────── */
+
+.pd-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--sp-6) var(--sp-5) var(--sp-16);
+}
+
+/* ── 2. Back button ──────────────────────────────────────────────────────── */
+
+.pd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--c-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: var(--sp-6);
+  transition: color var(--t-fast), transform var(--t-fast);
+  padding: 6px 0;
+}
+
+.pd-back:hover  { color: var(--c-text-primary); transform: translateX(-2px); }
+.pd-back:active { transform: translateX(-4px); }
+
+/* ── 3. Two-column layout ────────────────────────────────────────────────── */
+
+.pd-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-10);
+  align-items: start;
+}
+
+/* ── 4. Image gallery ────────────────────────────────────────────────────── */
+
+.pd-img-col {
+  position: sticky;
+  top: 72px;
+}
+
+.pd-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+/* Main image area */
+.pd-gallery__main-wrap {
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--c-surface-2);
+  aspect-ratio: 3 / 4;
+  /* Reserve exact space — prevents layout shift while skeleton shows */
+  contain: layout;
+}
+
+.pd-gallery__main {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.pd-gallery__main-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--t-base) var(--ease);
+}
+
+.pd-gallery__main-img.is-visible {
+  opacity: 1;
+}
+
+/* Condition badge */
+.pd-gallery__badge {
+  position: absolute;
+  top: var(--sp-3);
+  left: var(--sp-3);
+  font-size: 11px;
+  padding: 4px 10px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Counter pill  "1 / 3" */
+.pd-gallery__counter {
+  position: absolute;
+  bottom: var(--sp-3);
+  right: var(--sp-3);
+  background: rgba(26, 25, 22, 0.55);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  backdrop-filter: blur(6px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Thumbnail strip */
+.pd-gallery__thumbs {
+  display: flex;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.pd-gallery__thumbs::-webkit-scrollbar { display: none; }
+
+.pd-gallery__thumb-wrap {
+  flex-shrink: 0;
+  width: 72px;
+  height: 90px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--c-surface-2);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+  padding: 0;
+}
+
+.pd-gallery__thumb-wrap:hover {
+  border-color: var(--c-border-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.pd-gallery__thumb-wrap.is-active {
+  border-color: var(--c-text-primary);
+}
+
+.pd-gallery__thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── 5. Skeleton states ──────────────────────────────────────────────────── */
+
+/* Skeleton versions of gallery slots */
+.pd-gallery__main.skeleton {
+  border-radius: 0;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.pd-gallery__thumb-wrap.skeleton {
+  border: none;
+  pointer-events: none;
+}
+
+/* Seller skeleton */
+.pd-skel-seller {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.pd-skel-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pd-skel-lines {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Pills skeleton row */
+.pd-skel-pills {
+  display: flex;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+}
+
+/* Actions skeleton row */
+.pd-skel-actions {
+  display: flex;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+
+/* ── 6. Info column ──────────────────────────────────────────────────────── */
+
+.pd-info-col {
+  padding-top: var(--sp-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+/* ── 7. Seller row ───────────────────────────────────────────────────────── */
+
+.pd-seller-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.pd-seller-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--c-text-primary);
+}
+
+.pd-seller-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--c-text-primary);
+}
+
+.pd-seller-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--c-text-tertiary);
+  margin-top: 3px;
+}
+
+.pd-seller-rating svg { color: #f59e0b; }
+
+.pd-seller-date {
+  color: var(--c-text-tertiary);
+  font-size: 11.5px;
+}
+
+/* ── 8. Title / price / meta pills ──────────────────────────────────────── */
+
+.pd-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.pd-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--c-text-primary);
+}
+
+.pd-price {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--c-accent);
+  line-height: 1;
+}
+
+.pd-meta {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.pd-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-full);
+  padding: 6px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--c-text-secondary);
+  white-space: nowrap;
+}
+
+.pd-meta-pill svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0.7;
+}
+
+/* Category pill gets a subtle accent tint */
+.pd-meta-pill--category {
+  background: var(--c-accent-light);
+  border-color: rgba(192, 90, 46, 0.2);
+  color: var(--c-accent);
+}
+
+/* ── 9. Description ──────────────────────────────────────────────────────── */
+
+.pd-description-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.pd-description-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-text-tertiary);
+}
+
+.pd-description {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--c-text-secondary);
+  padding: var(--sp-4);
+  background: var(--c-surface-2);
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-border);
+  white-space: pre-wrap;
+}
+
+/* ── Divider ─────────────────────────────────────────────────────────────── */
+
+.pd-divider {
+  height: 1px;
+  background: var(--c-border);
+  margin: calc(var(--sp-1) * -1) 0;
+}
+
+/* ── 10. Actions ─────────────────────────────────────────────────────────── */
+
+.pd-owner-note {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted, #6b7280);
+  background: var(--color-surface-hover, #f3f4f6);
+  border: 1px dashed var(--color-border, #d1d5db);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 0;
+  text-align: center;
+  width: 100%;
+}
+
+.pd-actions {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.pd-buy-btn {
+  flex: 1;
+  min-width: 160px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: 15px 24px;
+  background: var(--c-text-primary);
+  color: var(--c-surface);
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: var(--r-md);
+  transition: background var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.pd-buy-btn:hover:not(:disabled) {
+  background: var(--c-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.pd-buy-btn:active:not(:disabled) { transform: scale(0.97); }
+.pd-buy-btn:disabled               { opacity: 0.6; cursor: not-allowed; }
+
+.pd-fav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 15px 20px;
+  background: var(--c-surface);
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text-secondary);
+  transition: all var(--t-fast);
+}
+
+.pd-fav-btn:hover {
+  border-color: var(--c-like);
+  color: var(--c-like);
+  background: var(--c-error-bg);
+}
+
+.pd-fav-btn.is-liked {
+  background: var(--c-error-bg);
+  border-color: var(--c-like);
+  color: var(--c-like);
+}
+
+.pd-fav-btn.is-bumping {
+  animation: pop-in 0.35s var(--ease) both;
+}
+
+.pd-bought-msg {
+  flex: 1;
+  padding: 15px 24px;
+  background: var(--c-success-bg);
+  color: var(--c-success);
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: var(--r-md);
+  text-align: center;
+  animation: fade-up var(--t-base) var(--ease) both;
+}
+
+/* ── 11. Shipping note ───────────────────────────────────────────────────── */
+
+.pd-shipping {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 13px;
+  color: var(--c-text-tertiary);
+  font-weight: 500;
+}
+
+.pd-shipping svg { opacity: 0.6; }
+
+/* ── 12. Not-found / error ───────────────────────────────────────────────── */
+
+.pd-notfound {
+  max-width: 480px;
+  margin: var(--sp-16) auto;
+  text-align: center;
+  padding: 0 var(--sp-5);
+}
+
+.pd-notfound__emoji {
+  font-size: 52px;
+  margin-bottom: var(--sp-4);
+  line-height: 1;
+}
+
+.pd-notfound__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: var(--sp-2);
+  color: var(--c-text-primary);
+}
+
+.pd-notfound__sub {
+  font-size: 14.5px;
+  color: var(--c-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--sp-6);
+}
+
+.pd-notfound__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 12px 28px;
+  background: var(--c-text-primary);
+  color: white;
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+
+.pd-notfound__btn:hover  { background: var(--c-accent); }
+.pd-notfound__btn:active { transform: scale(0.97); }
+
+/* ── 13. Responsive ──────────────────────────────────────────────────────── */
+
+@media (max-width: 720px) {
+  .pd-layout {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+
+  .pd-img-col { position: static; }
+
+  /* Smaller thumbnails on mobile */
+  .pd-gallery__thumb-wrap {
+    width: 60px;
+    height: 76px;
+  }
+
+  .pd-title { font-size: 22px; }
+  .pd-price { font-size: 28px; }
+
+  .pd-buy-btn { min-width: 0; }
+}
+
+@media (max-width: 420px) {
+  .pd-actions { flex-direction: column; }
+  .pd-fav-btn { justify-content: center; }
+}
+
+
+/* ── Seller rating — rendered by <Rating> component ─────────────────────── */
+/* See: src/components/Rating/Rating.css                                      */
+
+/* ── Seller badge (Top Seller / Low Rating) ──────────────────────────────── */
+/*
+   Intentionally subtle — these are trust signals, not attention-grabbers.
+   Uses font-weight 500 (not bold) and tertiary colours so the badge
+   reads as metadata, not marketing.
+*/
+
+.pd-seller-badge {
+  display: inline-block;
+  margin-left: var(--sp-2);
+  padding: 2px 7px;
+  border-radius: var(--r-full);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  /* Subtle border, no fill — keeps it light */
+  border: 1px solid currentColor;
+  line-height: 1.6;
+}
+
+/* Top Seller — warm green, understated */
+.pd-seller-badge--top {
+  color: var(--c-success);
+  background: rgba(45, 122, 79, 0.07);
+  border-color: rgba(45, 122, 79, 0.25);
+}
+
+/* Low Rating — muted amber, not alarming red */
+.pd-seller-badge--low {
+  color: var(--c-text-tertiary);
+  background: transparent;
+  border-color: var(--c-border-dark);
+}
+
+/* ── 14. Seller-only actions ─────────────────────────────────────────────── */
+
+.pd-seller-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-border);
+  margin-top: var(--sp-2);
+}
+
+.pd-seller-actions__edit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 11px 18px;
+  background: var(--c-surface-2);
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text-secondary);
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+  width: fit-content;
+}
+
+.pd-seller-actions__edit:hover:not(:disabled) {
+  border-color: var(--c-text-primary);
+  color: var(--c-text-primary);
+  background: var(--c-surface);
+}
+
+.pd-seller-actions__edit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pd-seller-actions__delete {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 11px 18px;
+  background: transparent;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text-tertiary);
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+  width: fit-content;
+}
+
+.pd-seller-actions__delete:hover:not(:disabled) {
+  border-color: var(--c-error);
+  color: var(--c-error);
+  background: var(--c-error-bg);
+}
+
+.pd-seller-actions__delete:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Delete confirmation inline panel ───────────────────────────────────── */
+
+.pd-delete-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--c-error-bg);
+  border: 1.5px solid var(--c-error);
+  border-radius: var(--r-md);
+  animation: fade-up var(--t-base) var(--ease) both;
+}
+
+.pd-delete-confirm__question {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-error);
+}
+
+.pd-delete-confirm__error {
+  font-size: 13px;
+  color: var(--c-error);
+  background: var(--c-surface);
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--c-error);
+}
+
+.pd-delete-confirm__row {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.pd-delete-confirm__yes {
+  padding: 9px 18px;
+  background: var(--c-error);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: var(--r-md);
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+
+.pd-delete-confirm__yes:hover:not(:disabled) { background: #c53030; }
+.pd-delete-confirm__yes:active:not(:disabled) { transform: scale(0.97); }
+.pd-delete-confirm__yes:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.pd-delete-confirm__no {
+  padding: 9px 18px;
+  background: var(--c-surface);
+  border: 1.5px solid var(--c-border);
+  color: var(--c-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--r-md);
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+
+.pd-delete-confirm__no:hover:not(:disabled) {
+  border-color: var(--c-text-secondary);
+  color: var(--c-text-primary);
+}
+
+.pd-delete-confirm__no:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pd-price__currency {
+  font-size: 0.55em;
+  font-weight: 600;
+  opacity: 0.7;
+  vertical-align: middle;
+}
+
+/* ── Extra small screens (< 380px) ──────────────────────────────────────── */
+@media (max-width: 380px) {
+  .pd-page {
+    padding: var(--sp-4) var(--sp-3) var(--sp-12);
+  }
+
+  .pd-title { font-size: 19px; }
+  .pd-price { font-size: 24px; }
+
+  .pd-gallery__thumb-wrap {
+    width: 52px;
+    height: 66px;
+  }
+
+  .pd-meta-pill {
+    padding: 4px 10px;
+    font-size: 11.5px;
+  }
+
+  .pd-buy-btn  { padding: 13px 18px; font-size: 14px; }
+  .pd-fav-btn  { padding: 13px 14px; font-size: 13px; }
+}

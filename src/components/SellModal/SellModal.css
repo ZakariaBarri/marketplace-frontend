@@ -1,0 +1,554 @@
+/* ── Sell Modal ──────────────────────────────────────────────────────────── */
+
+/* Backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: var(--c-overlay);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-base), visibility var(--t-base);
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Modal sheet */
+.modal {
+  background: var(--c-surface);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  padding: var(--sp-6);
+  width: 100%;
+  max-width: 420px;
+  transform: translateY(20px);
+  transition: transform var(--t-base) var(--ease);
+}
+
+.modal-backdrop.is-open .modal {
+  transform: translateY(0);
+  animation: slide-up 0.35s var(--ease) both;
+}
+
+/* Centre modal on larger screens */
+@media (min-width: 640px) {
+  .modal-backdrop {
+    align-items: center;
+    padding: var(--sp-4);
+  }
+
+  .modal {
+    border-radius: var(--r-xl);
+  }
+}
+
+/* ── Header ── */
+
+.modal__header {
+  text-align: center;
+  margin-bottom: var(--sp-6);
+}
+
+.modal__icon {
+  width: 52px;
+  height: 52px;
+  background: var(--c-accent-light);
+  border-radius: var(--r-lg);
+  margin: 0 auto var(--sp-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-accent);
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--c-text-primary);
+}
+
+.modal__sub {
+  font-size: 13.5px;
+  color: var(--c-text-secondary);
+}
+
+/* ── Form fields ── */
+
+.modal__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.modal__field {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  color: var(--c-text-primary);
+  outline: none;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast),
+    background var(--t-fast);
+}
+
+.modal__field::placeholder {
+  color: var(--c-text-tertiary);
+}
+
+.modal__field:focus {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 3px var(--c-accent-light);
+  background: var(--c-surface);
+}
+
+/* Photo drop zone */
+.modal__photo-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--sp-2);
+  height: 90px;
+  border: 1.5px dashed var(--c-border-dark);
+  border-radius: var(--r-md);
+  color: var(--c-text-tertiary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast),
+    color var(--t-fast);
+}
+
+.modal__photo-drop:hover {
+  border-color: var(--c-accent);
+  background: var(--c-accent-light);
+  color: var(--c-accent);
+}
+
+/* ── Actions ── */
+
+.modal__submit {
+  width: 100%;
+  margin-top: var(--sp-4);
+  padding: 14px;
+  background: var(--c-text-primary);
+  color: var(--c-surface);
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: var(--r-md);
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+
+.modal__submit:hover {
+  background: var(--c-accent);
+}
+
+.modal__submit:active {
+  transform: scale(0.97);
+}
+
+.modal__cancel {
+  width: 100%;
+  margin-top: var(--sp-2);
+  padding: 10px;
+  font-size: 13.5px;
+  color: var(--c-text-tertiary);
+  transition: color var(--t-fast);
+}
+
+.modal__cancel:hover {
+  color: var(--c-text-primary);
+}
+
+/* ── Extended fields ── */
+
+.modal__field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal__field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+
+.modal__select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a09d98' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.modal__textarea {
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.5;
+}
+
+.modal__error {
+  font-size: 12px;
+  color: #c0392b;
+  font-weight: 500;
+  padding-left: 2px;
+}
+
+.modal__field.has-error {
+  border-color: #c0392b;
+  background: var(--c-error-bg);
+}
+
+/* ── Success state ── */
+
+.modal__success {
+  text-align: center;
+  padding: var(--sp-8) var(--sp-4);
+  animation: fade-up var(--t-base) var(--ease) both;
+}
+
+.modal__success-emoji {
+  font-size: 48px;
+  margin-bottom: var(--sp-3);
+}
+
+.modal__success-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--c-text-primary);
+  margin-bottom: var(--sp-1);
+}
+
+.modal__success-sub {
+  font-size: 14px;
+  color: var(--c-text-tertiary);
+}
+
+/* ── API error banner (appended) ── */
+.modal__api-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--r-md);
+  padding: var(--sp-3) var(--sp-4);
+  font-size: 13.5px;
+  color: #b91c1c;
+  margin-bottom: var(--sp-2);
+}
+
+/* ── Extensions v3 ───────────────────────────────────────────────────────── */
+
+/* Scrollable modal body for taller form */
+.modal {
+  max-height: 92dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border) transparent;
+}
+.modal::-webkit-scrollbar { width: 4px; }
+.modal::-webkit-scrollbar-thumb { background: var(--c-border-dark); border-radius: 4px; }
+
+/* ── Price field with $ prefix ── */
+.modal__price-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.modal__price-symbol {
+  position: absolute;
+  left: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text-secondary);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.modal__price-input {
+  padding-left: 28px !important;
+}
+
+/* Remove browser spin buttons */
+.modal__price-input::-webkit-inner-spin-button,
+.modal__price-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+.modal__price-input { -moz-appearance: textfield; }
+
+/* ── Title char counter ── */
+.modal__field-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 18px;
+}
+
+.modal__char-count {
+  font-size: 11px;
+  color: var(--c-text-tertiary);
+  margin-left: auto;
+  padding-left: 6px;
+  flex-shrink: 0;
+}
+
+.modal__char-count--warn {
+  color: #d97706;
+  font-weight: 600;
+}
+
+/* ── Image upload section ── */
+.modal__images-section {
+  border: 1.5px dashed var(--c-border-dark);
+  border-radius: var(--r-md);
+  padding: var(--sp-3);
+  transition: border-color var(--t-fast);
+}
+
+.modal__images-section.has-image-error {
+  border-color: #c0392b;
+  background: var(--c-error-bg);
+}
+
+.modal__images-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-2);
+}
+
+.modal__images-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--c-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.modal__images-required {
+  color: #c0392b;
+  margin-left: 2px;
+}
+
+.modal__images-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-text-tertiary);
+  transition: color var(--t-fast);
+}
+
+.modal__images-count--ok {
+  color: #16a34a;
+}
+
+.modal__images-max-hint {
+  font-size: 12px;
+  color: var(--c-text-tertiary);
+  text-align: center;
+  margin-top: var(--sp-2);
+}
+
+/* ── Photo grid ── */
+.modal__photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-2);
+}
+
+/* ── Individual thumbnail ── */
+.modal__photo-thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--c-surface-2);
+}
+
+.modal__photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Cover badge on first image */
+.modal__photo-badge {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Remove button */
+.modal__photo-remove {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity var(--t-fast), transform var(--t-fast), background var(--t-fast);
+}
+
+.modal__photo-thumb:hover .modal__photo-remove {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.modal__photo-remove:hover {
+  background: #c0392b;
+}
+
+/* ── Add-more / empty slot ── */
+.modal__photo-add {
+  aspect-ratio: 1 / 1;
+  border: 1.5px dashed var(--c-border-dark);
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--c-text-tertiary);
+  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast);
+}
+
+.modal__photo-add:hover {
+  border-color: var(--c-accent);
+  background: var(--c-accent-light);
+  color: var(--c-accent);
+}
+
+/* Empty state: spans all 3 columns */
+.modal__photo-add--empty {
+  grid-column: 1 / -1;
+  aspect-ratio: unset;
+  height: 90px;
+}
+
+.modal__photo-add-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.modal__photo-add-text {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.modal__photo-add-text--small {
+  font-size: 11px;
+}
+
+.modal__photo-add-hint {
+  font-size: 11px;
+  color: var(--c-text-tertiary);
+  text-align: center;
+}
+
+/* ── Animation ── */
+@keyframes slide-up {
+  from { transform: translateY(16px); opacity: 0.6; }
+  to   { transform: translateY(0);    opacity: 1;   }
+}
+
+@keyframes fade-up {
+  from { transform: translateY(10px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ── Submit loading state ─────────────────────────────────────────────────── */
+
+.modal__submit--loading {
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+.modal__submit-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Spinner ring */
+.modal__spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: modal-spin 0.65s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes modal-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive: full-screen modal on very small screens ─────────────────── */
+
+@media (max-width: 400px) {
+  .modal {
+    padding: var(--sp-4);
+    max-height: 92dvh; /* dynamic viewport height handles browser chrome */
+  }
+
+  .modal__photo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ── Dark mode: input and select overrides ── */
+[data-theme="dark"] .modal__input,
+[data-theme="dark"] .modal__select,
+[data-theme="dark"] .modal__textarea {
+  background: var(--c-input-bg);
+  border-color: var(--c-input-border);
+  color: var(--c-text-primary);
+}
+
+[data-theme="dark"] .modal__input::placeholder,
+[data-theme="dark"] .modal__textarea::placeholder {
+  color: var(--c-input-placeholder);
+}
+
+[data-theme="dark"] .modal__input:focus,
+[data-theme="dark"] .modal__select:focus,
+[data-theme="dark"] .modal__textarea:focus {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 3px var(--c-accent-light);
+}

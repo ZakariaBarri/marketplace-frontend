@@ -1,0 +1,89 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Rating Component Styles
+   Uses only existing design tokens — no hardcoded values except star colour.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Wrapper ── */
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  line-height: 1;
+}
+
+/* ── Star row ── */
+.rating__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Individual star ── */
+.rating__star {
+  display: block;
+  flex-shrink: 0;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+/* Full & half stars: amber */
+.rating__star--full,
+.rating__star--half {
+  color: #f59e0b;
+}
+
+/* Empty stars: muted border only */
+.rating__star--empty {
+  color: var(--c-border-dark);
+}
+
+/* ── Text section ── */
+.rating__meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.rating__score {
+  font-weight: 700;
+  color: var(--c-text-secondary);
+  font-family: var(--font-body);
+  letter-spacing: -0.01em;
+}
+
+.rating__count {
+  font-weight: 400;
+  color: var(--c-text-tertiary);
+}
+
+/* "No reviews yet" state — REMOVED (replaced by rating--new below) */
+
+/* ── New seller state (count === 0) ──────────────────────────────────────── */
+/* Stars are hidden entirely. Only a subtle neutral label is shown.           */
+
+.rating--new {
+  /* Reset gap — no stars to space against */
+  gap: 0;
+}
+
+.rating__new-label {
+  font-weight: 400;
+  color: var(--c-text-tertiary);
+  /* Intentionally NOT italic — neutral, not apologetic */
+}
+
+.rating--sm .rating__new-label { font-size: 10px; }
+.rating--md .rating__new-label { font-size: 11.5px; }
+.rating--lg .rating__new-label { font-size: 13px; }
+
+/* ── Size variants ── */
+
+.rating--sm .rating__score { font-size: 11px; }
+.rating--sm .rating__count { font-size: 10px; }
+
+.rating--md .rating__score { font-size: 12px; }
+.rating--md .rating__count { font-size: 11.5px; }
+
+.rating--lg .rating__score { font-size: 14px; }
+.rating--lg .rating__count { font-size: 13px; }

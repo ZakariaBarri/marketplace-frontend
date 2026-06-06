@@ -1,0 +1,428 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   THRIFT — Global Styles
+   Tokens → Dark tokens → Animations → Base reset
+───────────────────────────────────────────────────────────────────────────── */
+
+
+/* ══ Light Mode Design Tokens (default) ════════════════════════════════════ */
+
+:root {
+  /* Color palette */
+  --c-bg:             #f7f5f0;
+  --c-surface:        #ffffff;
+  --c-surface-2:      #f2efe9;
+  --c-surface-3:      #ebe8e1;
+  --c-border:         #e8e4dc;
+  --c-border-dark:    #d0ccc3;
+
+  --c-text-primary:   #1a1916;
+  --c-text-secondary: #6b6760;
+  --c-text-tertiary:  #a09d98;
+
+  --c-accent:         #c05a2e;
+  --c-accent-hover:   #a84d24;
+  --c-accent-light:   #f7ede7;
+  --c-accent-light-2: #f0dfd5;
+
+  --c-like:           #d94f4f;
+  --c-save:           #5a78c0;
+
+  --c-success:        #2d8a4e;
+  --c-success-bg:     #edf7f1;
+  --c-warning:        #a06020;
+  --c-warning-bg:     #fef3e2;
+  --c-error:          #c03030;
+  --c-error-bg:       #fdeaea;
+  --c-info:           #2060a0;
+  --c-info-bg:        #e8f0fa;
+
+  --c-input-bg:          #ffffff;
+  --c-input-border:      #d8d4cc;
+  --c-input-focus:       #c05a2e;
+  --c-input-placeholder: #b0ada8;
+
+  --c-overlay:           rgba(26, 25, 22, 0.5);
+  --c-skeleton-base:     #ede9e2;
+  --c-skeleton-shine:    #f5f2ec;
+  --c-nav-bg:            rgba(247, 245, 240, 0.96);
+
+  /* 8-point spacing grid */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* Border radius */
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   16px;
+  --r-xl:   20px;
+  --r-full: 999px;
+
+  /* Shadows */
+  --shadow-sm:   0 1px 3px rgba(26,25,22,0.07),  0 1px 2px rgba(26,25,22,0.04);
+  --shadow-md:   0 4px 16px rgba(26,25,22,0.09), 0 2px 6px rgba(26,25,22,0.05);
+  --shadow-lg:   0 12px 32px rgba(26,25,22,0.13),0 4px 12px rgba(26,25,22,0.06);
+  --shadow-lift: 0 16px 40px rgba(26,25,22,0.14),0 4px 12px rgba(26,25,22,0.07);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Figtree', system-ui, sans-serif;
+
+  /* Easing */
+  --ease:     cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+
+  /* Durations */
+  --t-fast: 0.15s;
+  --t-base: 0.25s;
+  --t-slow: 0.4s;
+}
+
+
+/* ══ Dark Mode Design Tokens ════════════════════════════════════════════════ */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --c-bg:             #141210;
+  --c-surface:        #1e1c19;
+  --c-surface-2:      #252320;
+  --c-surface-3:      #2e2b27;
+  --c-border:         #333029;
+  --c-border-dark:    #42403a;
+
+  --c-text-primary:   #f0ede8;
+  --c-text-secondary: #9a9790;
+  --c-text-tertiary:  #676460;
+
+  --c-accent:         #d4693a;
+  --c-accent-hover:   #e07a4a;
+  --c-accent-light:   #2a1e17;
+  --c-accent-light-2: #331e12;
+
+  --c-like:           #e06060;
+  --c-save:           #7090d0;
+
+  --c-success:        #4aab6e;
+  --c-success-bg:     #0d2417;
+  --c-warning:        #d4883a;
+  --c-warning-bg:     #251808;
+  --c-error:          #e05050;
+  --c-error-bg:       #280d0d;
+  --c-info:           #5090d4;
+  --c-info-bg:        #0c1e30;
+
+  --c-input-bg:          #252320;
+  --c-input-border:      #42403a;
+  --c-input-focus:       #d4693a;
+  --c-input-placeholder: #605e5a;
+
+  --c-overlay:           rgba(0, 0, 0, 0.7);
+  --c-skeleton-base:     #252320;
+  --c-skeleton-shine:    #2e2b27;
+  --c-nav-bg:            rgba(20, 18, 16, 0.94);
+
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.3),   0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.4),  0 2px 6px rgba(0,0,0,0.25);
+  --shadow-lg:   0 12px 32px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.3);
+  --shadow-lift: 0 16px 40px rgba(0,0,0,0.55),0 4px 12px rgba(0,0,0,0.35);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+
+/* ══ Smooth theme transition ════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  transition:
+    background-color var(--t-base) var(--ease),
+    border-color     var(--t-base) var(--ease),
+    color            var(--t-fast) var(--ease),
+    box-shadow       var(--t-base) var(--ease);
+}
+
+/* Elements that should NOT get the colour transition */
+img,
+svg,
+video,
+canvas,
+.theme-toggle__thumb,
+.theme-toggle__track {
+  transition:
+    opacity var(--t-base) var(--ease),
+    transform var(--t-fast) var(--ease),
+    filter var(--t-base) var(--ease);
+}
+
+
+/* ══ Keyframe Animations ════════════════════════════════════════════════════ */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop-in {
+  0%   { transform: scale(0.82); opacity: 0; }
+  70%  { transform: scale(1.06); }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+
+/* ══ Base Reset ═════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--c-bg);
+  color: var(--c-text-primary);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input {
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Slightly tone down images in dark mode */
+[data-theme="dark"] img:not([src$=".svg"]) {
+  filter: brightness(0.9) contrast(1.02);
+}
+
+
+/* ══ Global Utility Classes ═════════════════════════════════════════════════ */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.animate-fade-up {
+  animation: fade-up var(--t-base) var(--ease) both;
+}
+
+
+/* ══ Skeleton shimmer ═══════════════════════════════════════════════════════ */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--c-skeleton-base) 0%,
+    var(--c-skeleton-shine) 50%,
+    var(--c-skeleton-base) 100%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.5s ease infinite;
+  border-radius: var(--r-sm);
+  will-change: background-position;
+}
+
+
+/* ══ Scrollbar ══════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: var(--c-surface-2); }
+::-webkit-scrollbar-thumb  { background: var(--c-border-dark); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--c-text-tertiary); }
+
+
+/* ══ Focus ring ═════════════════════════════════════════════════════════════ */
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+
+/* ══ Selection ══════════════════════════════════════════════════════════════ */
+
+::selection {
+  background: var(--c-accent-light);
+  color: var(--c-text-primary);
+}
+
+
+/* ══ Performance ════════════════════════════════════════════════════════════ */
+
+.card { will-change: transform; }
+.skeleton { will-change: background-position; }
+
+.feed__grid > div {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 380px;
+}
+
+
+/* ══ Mobile ════════════════════════════════════════════════════════════════= */
+
+@media (max-width: 640px) {
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html { scroll-behavior: smooth; }
+  body { overflow-x: hidden; }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --sp-6:  20px;
+    --sp-8:  28px;
+    --sp-10: 36px;
+    --sp-12: 40px;
+    --sp-16: 52px;
+  }
+}
+
+@media (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+
+/* ══ Safe area ══════════════════════════════════════════════════════════════ */
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  body { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+
+/* ══ Scroll momentum ════════════════════════════════════════════════════════ */
+
+.feed,
+.nav__search-dropdown,
+.admin-nav,
+.sr__drawer {
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* ══ Large screens ══════════════════════════════════════════════════════════ */
+
+@media (min-width: 1440px) {
+  .nav__inner { max-width: 1320px; }
+  .feed       { max-width: 1320px; }
+}
+
+
+/* ══ Dark mode: global input/form element overrides ════════════════════════ */
+/* This catches any input that was missed in component-level CSS */
+
+[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: var(--c-input-bg);
+  border-color: var(--c-input-border);
+  color: var(--c-text-primary);
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: var(--c-input-placeholder);
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+  border-color: var(--c-input-focus);
+  outline-color: var(--c-input-focus);
+}
+
+/* ══ Dark mode: modal and overlay surfaces ══════════════════════════════════ */
+
+[data-theme="dark"] .modal-backdrop,
+[data-theme="dark"] .auth-overlay {
+  background: var(--c-overlay);
+}
+
+[data-theme="dark"] .modal,
+[data-theme="dark"] .auth-modal,
+[data-theme="dark"] .nav__dropdown,
+[data-theme="dark"] .nav__search-dropdown {
+  background: var(--c-surface);
+  border-color: var(--c-border);
+}
+
+/* ══ Dark mode: ProductGallery ══════════════════════════════════════════════ */
+
+[data-theme="dark"] .pg__thumb {
+  background: var(--c-surface-2);
+  border-color: var(--c-border);
+}
+
+/* ══ Dark mode: Rating stars ════════════════════════════════════════════════ */
+
+[data-theme="dark"] .rating__star--filled {
+  color: #f0a040;
+}
+
+/* ══ Dark mode: SkeletonCard ════════════════════════════════════════════════ */
+
+[data-theme="dark"] .skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--c-skeleton-base) 0%,
+    var(--c-skeleton-shine) 50%,
+    var(--c-skeleton-base) 100%
+  );
+}

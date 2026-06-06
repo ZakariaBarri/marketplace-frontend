@@ -1,0 +1,242 @@
+/* ── Hero ────────────────────────────────────────────────────────────────── */
+
+.hero {
+  padding: var(--sp-12) var(--sp-5) var(--sp-10);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Radial gradient accent glow */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% -10%,
+    rgba(192, 90, 46, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Eyebrow label */
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--sp-4);
+  animation: fade-up 0.5s var(--ease) 0s both;
+}
+
+.hero__eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--c-accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Heading */
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5.5vw, 54px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--c-text-primary);
+  letter-spacing: -0.5px;
+  margin-bottom: var(--sp-5);
+  animation: fade-up 0.5s var(--ease) 0.08s both;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--c-accent);
+}
+
+/* Search bar */
+.hero__search-row {
+  max-width: 520px;
+  margin: 0 auto var(--sp-5);
+  position: relative;
+  animation: fade-up 0.5s var(--ease) 0.15s both;
+}
+
+.hero__search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--c-text-tertiary);
+  pointer-events: none;
+  display: flex;
+}
+
+.hero__search-input {
+  width: 100%;
+  padding: 15px 16px 15px 46px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-xl);
+  font-size: 15px;
+  color: var(--c-text-primary);
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.hero__search-input::placeholder {
+  color: var(--c-text-tertiary);
+}
+
+.hero__search-input:focus {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 4px rgba(192, 90, 46, 0.1), var(--shadow-md);
+}
+
+/* ── Chips scroll wrapper ──────────────────────────────────────────────────── */
+
+.hero__chips-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+  animation: fade-up 0.5s var(--ease) 0.22s both;
+}
+
+/* Fade-out edges so chips visually "disappear" under the arrows */
+.hero__chips-wrapper::before,
+.hero__chips-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__chips-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, var(--c-bg, #fff), transparent);
+}
+
+.hero__chips-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, var(--c-bg, #fff), transparent);
+}
+
+/* Scrollable chips row */
+.hero__chips {
+  display: flex;
+  flex-wrap: nowrap;        /* ← single line, no wrapping */
+  gap: var(--sp-2);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;    /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  padding: 4px 36px;        /* space for arrow buttons */
+}
+
+.hero__chips::-webkit-scrollbar {
+  display: none;            /* Chrome/Safari */
+}
+
+/* Arrow buttons */
+.hero__chips-arrow {
+  flex-shrink: 0;
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--c-border-dark);
+  background: var(--c-surface);
+  color: var(--c-text-secondary);
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-fast), background var(--t-fast);
+}
+
+.hero__chips-arrow.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero__chips-arrow:hover {
+  background: var(--c-text-primary);
+  color: var(--c-surface);
+  border-color: var(--c-text-primary);
+}
+
+.hero__chips-arrow--left  { left: 0; }
+.hero__chips-arrow--right { right: 0; }
+
+/* Individual chip */
+.hero__chip {
+  flex-shrink: 0;           /* prevent chips from shrinking */
+  padding: 6px 15px;
+  border: 1px solid var(--c-border-dark);
+  border-radius: var(--r-full);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--c-text-secondary);
+  background: var(--c-surface);
+  white-space: nowrap;      /* keep label on one line */
+  transition: all var(--t-fast);
+}
+
+.hero__chip:hover,
+.hero__chip.is-active {
+  background: var(--c-text-primary);
+  border-color: var(--c-text-primary);
+  color: var(--c-surface);
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 767px) {
+  .hero {
+    padding: var(--sp-10) var(--sp-4) var(--sp-8);
+  }
+
+  /* On mobile, hide arrows — touch swipe is enough */
+  .hero__chips-arrow {
+    display: none;
+  }
+
+  .hero__chips {
+    padding: 4px 8px;
+  }
+}
+
+/* ── Chip skeleton (loading state) ── */
+.hero__chip--skeleton {
+  width: 80px;
+  height: 32px;
+  border-radius: var(--r-full);
+  background: linear-gradient(
+    90deg,
+    var(--c-surface-2) 0%,
+    var(--c-border) 50%,
+    var(--c-surface-2) 100%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.5s ease infinite;
+  pointer-events: none;
+}

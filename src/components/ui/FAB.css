@@ -1,0 +1,35 @@
+/* ── Floating Action Button (mobile sell shortcut) ───────────────────────── */
+
+.fab {
+  display: none;
+  position: fixed;
+  bottom: var(--sp-5);
+  right: var(--sp-5);
+  z-index: 100;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-xl);
+  background: var(--c-text-primary);
+  color: var(--c-surface);
+  font-size: 24px;
+  font-weight: 300;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  transition: background var(--t-fast), transform var(--t-fast);
+  line-height: 1;
+}
+
+.fab:hover {
+  background: var(--c-accent);
+}
+
+.fab:active {
+  transform: scale(0.93);
+}
+
+@media (max-width: 640px) {
+  .fab {
+    display: flex;
+  }
+}
